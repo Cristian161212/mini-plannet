@@ -36,11 +36,11 @@ console.log(primeraSesion);
 function reservarPlaza(sesion: Sesion, alumno: Alumno): string {
     //aqui comprobamos que el alumno no está inscrito ya a esa clase
     //si es verdadero es que ese alumno ya existe entonces no podria
-    if (sesion.alumnos.some((al) => al.id == alumno.id)) {
+    if (sesion.alumnos.some((al) => al.id === alumno.id)) {
         return "Ya tiene reserva";
     }
     //aqui comprobamos que no estan aun las plazas maximas ocupadas
-    if (sesion.plazasMaximas == sesion.alumnos.length) {
+    if (sesion.plazasMaximas === sesion.alumnos.length) {
         return "No quedan plazas";
     }
     
@@ -78,7 +78,7 @@ async function reservarPorId(idSesion: number, alumno: Alumno): Promise<string> 
   const miSesion = await buscarSesion(idSesion);
   //como tenemos puesto arriba que devuelva undefined si no existe estamos comprobando eso
 
-  if (miSesion == undefined) {
+  if (miSesion === undefined) {
     return "La sesión no existe";
   }
 
