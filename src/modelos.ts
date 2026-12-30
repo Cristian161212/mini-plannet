@@ -60,11 +60,21 @@ console.log(reservarPlaza(primeraSesion, otraAna));
 console.log(reservarPlaza(primeraSesion, martina));
 
 
-//Funcion que me busca la sesion por el id con promesas
+const segundaSesion: Sesion = {
+  id: 2,
+  clase: "Yoga",
+  fecha: new Date("2027-03-01T18:00"),
+  plazasMaximas: 5,
+  alumnos: [],
+};
+
+//todas las sesiones del centro
+const sesiones: Sesion[] = [primeraSesion, segundaSesion];
+
 function buscarSesion(id: number): Promise<Sesion | undefined> {
   return new Promise((resolve) => {
     setTimeout(() => {
-      resolve([primeraSesion].find((s) => s.id === id));
+      resolve(sesiones.find((s) => s.id === id));
     }, 1000);
   });
 }
