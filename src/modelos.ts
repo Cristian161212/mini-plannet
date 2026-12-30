@@ -24,6 +24,14 @@ const primeraSesion : Sesion = {
 }
 console.log(primeraSesion);
 
+const segundaSesion: Sesion = {
+  id: 2,
+  clase: "Yoga",
+  fecha: new Date("2027-03-01T18:00"),
+  plazasMaximas: 5,
+  alumnos: [],
+};
+console.log(segundaSesion)
 
 /**
  * Función para reservar una plaza dentro de nuestras sesiones
@@ -60,13 +68,6 @@ console.log(reservarPlaza(primeraSesion, otraAna));
 console.log(reservarPlaza(primeraSesion, martina));
 
 
-const segundaSesion: Sesion = {
-  id: 2,
-  clase: "Yoga",
-  fecha: new Date("2027-03-01T18:00"),
-  plazasMaximas: 5,
-  alumnos: [],
-};
 
 //todas las sesiones del centro
 const sesiones: Sesion[] = [primeraSesion, segundaSesion];
@@ -104,6 +105,7 @@ async function reservarPorId(idSesion: number, alumno: Alumno): Promise<string> 
 
 async function main() {
   console.log(await reservarPorId(1, martina));
+  //como la sesion 99 no existe debe dar error
   console.log(await reservarPorId(99, martina));
 }
 
